@@ -10,12 +10,12 @@
 </head>
 <body>
 <nav><a href="../index.html">Qarjym</a> · <a href="index.html">Privacy</a> · <a href="terms.html">Terms</a></nav>
-<nav aria-label="Language"><a href="../en/index.html" lang="en">English</a> <a href="../ru/index.html" lang="ru">Русский</a></nav>
+<nav aria-label="Language"><a href="../en/index.html" lang="en">English</a> <a href="../ru/index.html" lang="ru">Русский</a> <a href="../kk/index.html" lang="kk">Қазақша</a></nav>
 <main>
 <section id="en" lang="en">
 
 <h1>Qarjym Privacy Policy</h1>
-<p class="meta">Last updated: 23 November 2026. Contact: <a href="mailto:tastaq.support@gmail.com">tastaq.support@gmail.com</a></p>
+<p class="meta">Last updated: 29 November 2026. Contact: <a href="mailto:tastaq.support@gmail.com">tastaq.support@gmail.com</a>. Published on GitHub Pages.</p>
 
 <h2>In short</h2>
 <p>Qarjym does not collect your data. We have no server and no accounts. Everything you enter stays on your phone, encrypted.</p>
@@ -31,13 +31,20 @@
 </ul>
 
 <h2>Internet requests</h2>
-<p>To show a total across currencies, the app downloads public exchange rates. It makes plain GET requests to three public sources:</p>
+<p>The only thing the app downloads from the internet is public exchange rates. They are needed for two things:</p>
 <ul>
-  <li>open.er-api.com</li>
-  <li>cdn.jsdelivr.net (the fawazahmed0/currency-api package)</li>
-  <li>latest.currency-api.pages.dev</li>
+  <li>to convert between currencies, for example to show a total, when your accounts that are not hidden use two or more currencies. The app checks this when it starts, when you come back to it and when the number of currencies among your accounts changes. It downloads no more than once in 12 hours after a successful download, and no more than once an hour after an attempt;</li>
+  <li>to convert the amounts you typed during the first setup, before there is any account. This happens only if you have already typed income or payment amounts, then choose another currency that is not tenge, and the phone has no suitable stored rate. The same waits between downloads apply.</li>
 </ul>
-<p>These requests are the same for everyone and contain none of your personal or financial data. No account, identifier or entered amount is sent. Each of these services may see your IP address and the time of the request, under its own policy.</p>
+<p>The sources, in this order:</p>
+<ol>
+  <li>nationalbank.kz: the official rates of the National Bank of Kazakhstan on its public website. It is asked only when you have a tenge account that is not hidden; its rate is then used to convert to and from tenge. If there are no rates for the latest day, the app asks for earlier days, up to 7 days back.</li>
+  <li>open.er-api.com: asked at every download.</li>
+  <li>cdn.jsdelivr.net (the fawazahmed0/currency-api package): asked if open.er-api.com gives no usable answer, or to double-check a rate that has changed sharply.</li>
+  <li>latest.currency-api.pages.dev: asked in the same cases if the previous one gives no usable answer either.</li>
+</ol>
+<p>Each request is a plain GET over https to a fixed address, with only the technical headers a web request needs (Host, Accept-Encoding). It carries no account, identifier, cookie, app or device name, language, amount or other personal or financial data. The only part of an address that changes is the date in the request to nationalbank.kz. A rate you type by hand is not sent anywhere.</p>
+<p>The service that receives a request can see your IP address, the time of the request and the address asked for (including the name of the site), under its own policy. The fact of a request also says something: a download shows that the app needs a rate (your accounts use two currencies, or another currency was chosen in the first setup), and a request to nationalbank.kz shows that there is a tenge account. The app keeps the last rates on your phone (cache), so it works offline and shows the date of the rates.</p>
 
 <h2>Notifications and files</h2>
 <p>Reminders are local notifications created on your phone. If you import a bank statement (PDF), it is read and processed on your phone only and is not uploaded. Home-screen widgets show data from the app on your device only; names of debts are hidden on widgets by default, and you can turn this off in Settings. When you export or share data, you choose where it goes.</p>
